@@ -1,0 +1,24 @@
+# Deployment compose for Coolify.
+#
+# Coolify PULLS the prebuilt image from GHCR (built by
+# .github/workflows/build.yml) — the server never compiles Rust, so the build
+# never risks running the host out of memory.
+#
+# In Coolify: create a new Resource → "Docker Compose", point it at this repo,
+# then set the domain and (optionally) a health check path of /health in the UI.
+# The persistent volume below keeps CTA form submissions across redeploys.
+
+services:
+  brandza:
+    image: ghcr.io/nafunaafrica/brandza-rust-app:latest
+    restart: unless-stopped
+    environment:
+      - PORT=8080
+      - BRANDZA_DATA=/data/brandza.db
+    volumes:
+      - brandza-data:/data
+    expose:
+      - "8080"
+
+volumes:
+  brandza-data:

@@ -73,14 +73,32 @@ docker build -t brandza .
 docker run -p 8080:8080 -v brandza-data:/data brandza
 ```
 
-## Deployment (precompiled on GitHub)
+## Deployment (precompiled on GitHub → Coolify)
 
-`.github/workflows/build.yml` builds the Docker image on every push/PR and pushes
-it to the GitHub Container Registry (`ghcr.io/<owner>/<repo>`) on `main`. Deploy by
-pulling that image onto any container host:
+The image is **built on GitHub, not on the server**. `.github/workflows/build.yml`
+builds the Docker image on every push and pushes it to the GitHub Container
+Registry (`ghcr.io/nafunaafrica/brandza-rust-app`) on `main`. Coolify then just
+pulls that prebuilt image — the host never compiles Rust.
+
+### Coolify steps
+
+1. **Make the image reachable.** The image lives at
+   `ghcr.io/nafunaafrica/brandza-rust-app`. Either make the GHCR *package* public
+   (GitHub → repo → Packages → package → Settings → change visibility to Public),
+   or add a GHCR registry credential in Coolify (username `NafunaAfrica`, a PAT
+   with `read:packages`).
+2. **Create the resource.** Coolify → *New Resource* → **Docker Compose** → connect
+   this GitHub repo. Coolify reads [`docker-compose.yaml`](docker-compose.yaml).
+3. **Set the domain.** Assign `brandzacommunications.net` (or a subdomain) to the
+   `brandza` service on port `8080`. Coolify provisions Let's Encrypt TLS.
+4. **Health check (optional).** Point Coolify's HTTP health check at `/health`.
+5. **Deploy.** The persistent `brandza-data` volume keeps CTA submissions across
+   redeploys. Pushing to `main` rebuilds the image; redeploy in Coolify to roll it out.
+
+### Or run the image directly on any host
 
 ```bash
-docker run -d -p 8080:8080 -v brandza-data:/data ghcr.io/<owner>/<repo>:latest
+docker run -d -p 8080:8080 -v brandza-data:/data ghcr.io/nafunaafrica/brandza-rust-app:latest
 ```
 
 ## Roadmap

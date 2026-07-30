@@ -35,6 +35,7 @@ async fn main() {
 
     let app = Router::new()
         .route("/", get(landing))
+        .route("/health", get(health))
         .route("/modal/{slug}", get(modal))
         .route("/api/contact", post(contact))
         .nest_service("/static", ServeDir::new("static"))
@@ -53,6 +54,11 @@ async fn main() {
 
 async fn landing() -> Html<String> {
     Html(views::landing().into_string())
+}
+
+/// Liveness probe for Coolify / container health checks.
+async fn health() -> &'static str {
+    "ok"
 }
 
 async fn modal(Path(slug): Path<String>) -> impl IntoResponse {
