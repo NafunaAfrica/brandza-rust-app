@@ -1,0 +1,16 @@
+/target
+/data
+tailwindcss.exe
+tailwindcss
+*.log
+
+# Large binary brand source documents — kept locally, not versioned.
+# The images the app actually serves live in static/img/ and ARE committed.
+assets-src/*.doc
+assets-src/*.docx
+assets-src/*.pdf
+/brandza_logo.svg
+/brandza_logo_solo.svg
+/brandza_hero_option-a.png
+/zaza profile.png
+/brandza_text.svg

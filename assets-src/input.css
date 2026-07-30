@@ -1,0 +1,27 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Decorative absolutely-positioned accents (e.g. the beadwork medallion) can
+   poke past the right edge; clip horizontal overflow so the page never scrolls
+   sideways. */
+html,
+body {
+  overflow-x: hidden;
+  max-width: 100%;
+}
+
+/* HTMX request feedback: dim the submit button while a request is in flight. */
+.htmx-request.htmx-indicator-hide,
+.htmx-request .htmx-indicator-hide {
+  opacity: 0.5;
+}
+
+/* Fade modals / swapped fragments in. */
+#modal-root > * {
+  animation: fade-in 0.18s ease-out;
+}
+@keyframes fade-in {
+  from { opacity: 0; transform: translateY(6px); }
+  to   { opacity: 1; transform: translateY(0); }
+}

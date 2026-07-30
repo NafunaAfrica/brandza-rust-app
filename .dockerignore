@@ -1,0 +1,11 @@
+target
+data
+.git
+.github
+tailwindcss
+tailwindcss.exe
+*.log
+assets-src/*.doc
+assets-src/*.docx
+assets-src/*.pdf
+README.md

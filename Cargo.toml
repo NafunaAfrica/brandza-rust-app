@@ -1,0 +1,30 @@
+[package]
+name = "brandza"
+version = "0.1.0"
+edition = "2021"
+description = "BrandZa Communications — landing site (Axum + embedded SurrealDB + Maud)"
+
+[dependencies]
+axum = "0.8"
+tokio = { version = "1", features = ["full"] }
+tower = "0.5"
+tower-http = { version = "0.6", features = ["fs", "trace", "compression-gzip"] }
+maud = "0.26"
+serde = { version = "1", features = ["derive"] }
+tracing = "0.1"
+tracing-subscriber = { version = "0.3", features = ["env-filter"] }
+surrealdb = { version = "2", features = ["kv-surrealkv"] }
+
+# The debug build carries no debuginfo: surrealdb-core is a huge crate and full
+# debuginfo makes LLVM run the machine out of memory. Flip to 1 if you need to
+# step through with a debugger (and build with fewer jobs).
+[profile.dev]
+debug = 0
+
+# Release profile tuned for a reliable CI/Docker build: thin LTO keeps the huge
+# surrealdb-core crate from exhausting the linker's memory, while still
+# optimising and stripping for a lean container binary.
+[profile.release]
+opt-level = "s"
+lto = "thin"
+strip = true
