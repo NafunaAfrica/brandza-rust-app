@@ -89,8 +89,9 @@ pulls that prebuilt image — the host never compiles Rust.
    with `read:packages`).
 2. **Create the resource.** Coolify → *New Resource* → **Docker Compose** → connect
    this GitHub repo. Coolify reads [`docker-compose.yaml`](docker-compose.yaml).
-3. **Set the domain.** Assign `brandzacommunications.net` (or a subdomain) to the
-   `brandza` service on port `8080`. Coolify provisions Let's Encrypt TLS.
+3. **Set the domain.** Assign `https://brandza.africa` to the `brandza` service on
+   port `8080` (Coolify → the resource → *Domains*). Point the `brandza.africa`
+   DNS A record at the server first; Coolify then provisions Let's Encrypt TLS.
 4. **Health check (optional).** Point Coolify's HTTP health check at `/health`.
 5. **Deploy.** The persistent `brandza-data` volume keeps CTA submissions across
    redeploys. Pushing to `main` rebuilds the image; redeploy in Coolify to roll it out.

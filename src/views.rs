@@ -297,7 +297,7 @@ fn footer() -> Markup {
                     }
                 }
                 div."text-sm text-center sm:text-right" {
-                    div { "www.brandzacommunications.net" }
+                    a href="https://brandza.africa" class="hover:text-brand-gold transition" { "brandza.africa" }
                     div."text-xs mt-1 text-brand-ivory/40" { "© 2026 BrandZa Communications. All rights reserved." }
                     div."text-xs mt-1 text-brand-ivory/50" {
                         "Site developed by "
