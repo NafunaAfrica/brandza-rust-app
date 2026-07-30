@@ -1,0 +1,6 @@
+# Disable incremental compilation. The project lives on the G: drive, whose
+# filesystem doesn't support the hard-linking cargo's incremental cache relies
+# on; a corrupted cache crashes rustc with STATUS_STACK_BUFFER_OVERRUN. Full
+# crate rebuilds are only marginally slower and completely reliable.
+[build]
+incremental = false

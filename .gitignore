@@ -4,6 +4,10 @@ tailwindcss.exe
 tailwindcss
 *.log
 
+# Secrets — never commit
+.coolify.env
+*.secret
+
 # Large binary brand source documents — kept locally, not versioned.
 # The images the app actually serves live in static/img/ and ARE committed.
 assets-src/*.doc

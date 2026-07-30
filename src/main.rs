@@ -36,6 +36,8 @@ async fn main() {
     let app = Router::new()
         .route("/", get(landing))
         .route("/health", get(health))
+        .route("/robots.txt", get(robots))
+        .route("/sitemap.xml", get(sitemap))
         .route("/modal/{slug}", get(modal))
         .route("/api/contact", post(contact))
         .nest_service("/static", ServeDir::new("static"))
@@ -59,6 +61,25 @@ async fn landing() -> Html<String> {
 /// Liveness probe for Coolify / container health checks.
 async fn health() -> &'static str {
     "ok"
+}
+
+async fn robots() -> impl IntoResponse {
+    (
+        [(axum::http::header::CONTENT_TYPE, "text/plain; charset=utf-8")],
+        "User-agent: *\nAllow: /\nSitemap: https://brandza.africa/sitemap.xml\n",
+    )
+}
+
+async fn sitemap() -> impl IntoResponse {
+    (
+        [(axum::http::header::CONTENT_TYPE, "application/xml; charset=utf-8")],
+        concat!(
+            "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n",
+            "<urlset xmlns=\"http://www.sitemaps.org/schemas/sitemap/0.9\">\n",
+            "  <url><loc>https://brandza.africa/</loc><changefreq>weekly</changefreq><priority>1.0</priority></url>\n",
+            "</urlset>\n",
+        ),
+    )
 }
 
 async fn modal(Path(slug): Path<String>) -> impl IntoResponse {

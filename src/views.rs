@@ -5,6 +5,30 @@ use maud::{html, Markup, PreEscaped, DOCTYPE};
 
 use crate::content::{self, SERVICES, STATS, TAGLINE};
 
+pub const SITE_URL: &str = "https://brandza.africa";
+const OG_IMAGE: &str = "https://brandza.africa/static/img/og.jpg";
+const DESC: &str = "Book Zaza, the African Queen — a multilingual International Master of Ceremonies, communications strategist and documentary producer serving presidential, diplomatic, corporate and social events across Africa and beyond.";
+
+const JSON_LD: &str = r#"{
+  "@context": "https://schema.org",
+  "@type": "ProfessionalService",
+  "name": "BrandZa Communications",
+  "url": "https://brandza.africa",
+  "image": "https://brandza.africa/static/img/og.jpg",
+  "logo": "https://brandza.africa/static/img/logo.svg",
+  "description": "Master of ceremonies, corporate communications, documentary production and cultural & wildlife advocacy, led by Zaza the African Queen.",
+  "email": "brandza.com@gmail.com",
+  "telephone": "+263779943730",
+  "address": { "@type": "PostalAddress", "streetAddress": "6151 Mangwende Drive East, Highfields", "addressLocality": "Harare", "addressCountry": "ZW" },
+  "sameAs": ["https://www.instagram.com/zazaliciousone", "https://x.com/zazaliciousone"],
+  "founder": {
+    "@type": "Person",
+    "name": "Nonkululeko Zandile Ndlovu",
+    "alternateName": "Zaza the African Queen",
+    "jobTitle": "International Master of Ceremonies & Communications Strategist"
+  }
+}"#;
+
 /// A thin Ndebele-beadwork-inspired divider bar.
 fn bead_bar() -> Markup {
     html! {
@@ -20,10 +44,36 @@ fn layout(title: &str, body: Markup) -> Markup {
             head {
                 meta charset="utf-8";
                 meta name="viewport" content="width=device-width, initial-scale=1";
-                meta name="description" content="BrandZa Communications — master of ceremonies, corporate communications, documentary production and cultural advocacy, led by Zaza the African Queen.";
                 title { (title) }
+                meta name="description" content=(DESC);
+                meta name="keywords" content="Master of Ceremonies, MC Zaza, BrandZa Communications, corporate communications, documentary production, cultural ambassador, wildlife advocacy, Zimbabwe, Harare, diplomacy, event host";
+                meta name="author" content="BrandZa Communications";
+                meta name="robots" content="index, follow";
+                meta name="theme-color" content="#123F2A";
+                link rel="canonical" href=(SITE_URL);
+
+                // Open Graph
+                meta property="og:type" content="website";
+                meta property="og:site_name" content="BrandZa Communications";
+                meta property="og:title" content=(title);
+                meta property="og:description" content=(DESC);
+                meta property="og:url" content=(SITE_URL);
+                meta property="og:image" content=(OG_IMAGE);
+                meta property="og:image:width" content="1200";
+                meta property="og:image:height" content="630";
+                meta property="og:image:alt" content="Zaza, the African Queen — BrandZa Communications";
+                meta property="og:locale" content="en_US";
+
+                // Twitter Card
+                meta name="twitter:card" content="summary_large_image";
+                meta name="twitter:title" content=(title);
+                meta name="twitter:description" content=(DESC);
+                meta name="twitter:image" content=(OG_IMAGE);
+                meta name="twitter:site" content="@zazaliciousone";
+
                 link rel="icon" type="image/svg+xml" href="/static/img/logo-solo.svg";
                 link rel="stylesheet" href="/static/css/app.css";
+                script type="application/ld+json" { (PreEscaped(JSON_LD)) }
                 script src="/static/vendor/htmx.min.js" defer {}
                 script src="/static/vendor/alpine.min.js" defer {}
             }
